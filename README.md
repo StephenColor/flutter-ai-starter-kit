@@ -2,6 +2,10 @@
 
 # AI Starter Kit for Flutter 🚀
 
+> ### 🎮 [Try the interactive live demo →](https://stephencolor.github.io/flutter-ai-starter-kit/#ai-chat)
+>
+> A clickable HTML recreation of the screens below — streaming chat, a code card, a tool call and the paywall. No install, no signup: the voice and kanban kits are on the same page, together with all ten kits.
+
 **The whole surface of an AI chat app in five screens — onboarding, auth, streaming chat, subscription paywall, settings — light and dark, Chinese and English at runtime, no third-party dependencies.**
 
 [![AI Starter Kit — five screens](showcase/5-screens-overview.png)](https://stephencolor.gumroad.com/l/flutter-ai-starter-kit)

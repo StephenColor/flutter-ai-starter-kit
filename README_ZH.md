@@ -2,6 +2,10 @@
 
 # AI Starter Kit for Flutter 🚀
 
+> ### 🎮 [在线交互试玩 →](https://stephencolor.github.io/flutter-ai-starter-kit/#ai-chat)
+>
+> 下面这些界面的可点击 HTML 复刻：流式对话、代码卡片、工具调用、付费墙。不用安装、不用注册；语音套件与看板套件在同一页面，十款套件一页看完。
+
 **一个 AI 对话 App 该有的全部界面，五屏做完** —— 引导页、登录、流式对话、订阅付费墙、设置；深浅双主题，中英运行中切换，零第三方依赖。
 
 [![AI Starter Kit for Flutter —— 五屏总览](showcase/5-screens-overview.png)](https://stephencolor.gumroad.com/l/flutter-ai-starter-kit)

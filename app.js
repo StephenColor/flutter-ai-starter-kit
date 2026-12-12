@@ -723,7 +723,7 @@
       var under = document.elementFromPoint(ev.clientX, ev.clientY);
       var laneEl = under ? under.closest('.lane') : null;
       document.querySelectorAll('.lane').forEach(function (l) {
-        l.classList.remove('over');
+        l.classList.remove('over', 'refuse');
       });
       document.querySelectorAll('.drop-ind').forEach(function (d) { d.remove(); });
       if (!laneEl) return;
@@ -733,6 +733,16 @@
       var kids = Array.prototype.slice.call(body.querySelectorAll('.card')).filter(function (c) {
         return c !== drag.el && c.style.display !== 'none';
       });
+
+      /* paint the refusal while hovering, the way the kit does */
+      var moving = state.filter(function (c) { return c.id === drag.id; })[0];
+      var incoming = moving && moving.lane === drag.lane ? 0 : 1;
+      var would = inLane(drag.lane).length + incoming;
+      var full = LIMIT[drag.lane] < 99 && would > LIMIT[drag.lane];
+      if (full) {
+        laneEl.classList.add('refuse');
+        return;
+      }
 
       var index = kids.length;
       for (var i = 0; i < kids.length; i++) {
@@ -754,13 +764,15 @@
       drag = null;
       d.ghost.remove();
       d.el.classList.remove('dragging');
-      document.querySelectorAll('.lane').forEach(function (l) { l.classList.remove('over'); });
+      document.querySelectorAll('.lane').forEach(function (l) { l.classList.remove('over', 'refuse'); });
       document.querySelectorAll('.drop-ind').forEach(function (x) { x.remove(); });
       document.body.style.userSelect = '';
       if (!d.lane) return;
       var ok = tryMove([d.id], d.lane, d.index);
-      render();
-      if (ok) toast(toastEl, 'Moved to ' + d.lane + ' · rank written for one card only', 1900);
+      if (ok) {
+        render();
+        toast(toastEl, 'Moved to ' + d.lane + ' \u00b7 rank written for one card only', 1900);
+      }
     }
 
     lanesEl.addEventListener('pointerdown', function (ev) {
@@ -800,11 +812,10 @@
       if (!ids.length) return;
       var target = moveBtn.getAttribute('data-move');
       var ok = tryMove(ids, target, inLane(target).length);
+      if (!ok) return;
       selected = {};
       render();
-      toast(toastEl, ok
-        ? ids.length + ' cards moved to ' + target + ' · one undo step'
-        : 'Nothing moved', 2200);
+      toast(toastEl, ids.length + ' cards moved to ' + target + ' \u00b7 one undo step', 2200);
     });
 
     undoBtn.addEventListener('click', function () {

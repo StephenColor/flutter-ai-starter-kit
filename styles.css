@@ -510,6 +510,8 @@ p{margin:0}
   .demo-grid .demo-copy{justify-self:start}
   .demo-grid.flip .demo-copy{order:2;justify-self:end}
   .demo-grid.flip .stage{order:1}
+  #kanban .demo-grid{grid-template-columns:minmax(0,.82fr) minmax(0,1.45fr)}
+  #kanban .demo-copy{max-width:470px}
   .phone{max-width:368px}
   .phone.phone-wide{max-width:768px}
   .suite{grid-template-columns:1fr auto;padding:26px 30px}

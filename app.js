@@ -501,47 +501,16 @@
     var LANES = ['Backlog', 'In progress', 'Review', 'Done'];
     var LIMIT = { 'Backlog': 99, 'In progress': 3, 'Review': 2, 'Done': 99 };
 
-    /* ---- fractional rank keys (base36, lexicographic) ---- */
-    var A = '0123456789abcdefghijklmnopqrstuvwxyz';
-    function charBefore(c) {
-      var i = A.indexOf(c);
-      return i > 0 ? A[i - 1] : null;
-    }
-    function before(key) {
-      var c = charBefore(key[0]);
-      if (c) return c;
-      if (key.length > 1) {
-        var sub = before(key.slice(1));
-        return sub ? key[0] + sub : null;
-      }
-      return null;
-    }
-    function between(a, b) {
-      if (a === null && b === null) return 'm';
-      if (a === null) return before(b);
-      if (b === null) return a + 'm';
-      var i = 0;
-      while (i < a.length && i < b.length && a[i] === b[i]) i++;
-      var prefix = a.slice(0, i);
-      if (i >= b.length) {
-        /* a is a prefix of b */
-        return a + '0';
-      }
-      var ca = i < a.length ? a[i] : null;
-      var cb = b[i];
-      if (ca === null) return prefix + '0';
-      var ia = A.indexOf(ca), ib = A.indexOf(cb);
-      if (ib - ia > 1) return prefix + A[Math.floor((ia + ib) / 2)];
-      return prefix + ca + 'z';
-    }
-    function rankBetween(prev, next) {
-      var k = between(prev, next);
-      if (k === null) k = (prev || '') + 'm';
-      if (prev !== null && !(prev < k)) k = prev + 'm';
-      if (next !== null && !(k < next)) k = prev + '0';
+    /* ---- rank keys ----
+       Every card holds an integer `ord` inside its lane and the chip shows that
+       integer as a five-character base36 key. A drop writes one new integer
+       between the two neighbours, so the neighbours' keys never change. */
+    var SPACING = 1679616; /* 36^4 — the step between seeded cards */
+    function keyOf(ord) {
+      var k = ord.toString(36);
+      while (k.length < 5) k = '0' + k;
       return k;
     }
-    window.__bfRank = { between: between, rankBetween: rankBetween };
 
     /* ---- state ---- */
     var SEED = [
@@ -562,25 +531,22 @@
     var undoStack = [];
     var selected = {};
 
-    function seed(ranks) {
+    function seed() {
       state = SEED.map(function (c) { return Object.assign({}, c); });
-      state.forEach(function (c) {
-        c.rank = ranks[c.id];
+      LANES.forEach(function (lane) {
+        var i = 0;
+        state.filter(function (c) { return c.lane === lane; }).forEach(function (c) {
+          i += 1;
+          c.ord = i * SPACING;
+        });
       });
       undoStack = [];
       selected = {};
     }
+    seed();
 
-    var START_RANKS = {
-      c1: 'm', c2: 's', c3: 'y', c4: 'z6',
-      c5: 'm', c6: 's', c7: 'z',
-      c8: 'm', c9: 's',
-      c10: 'm', c11: 's'
-    };
-    seed(START_RANKS);
-
-    function byRank(a, b) { return a.rank < b.rank ? -1 : a.rank > b.rank ? 1 : 0; }
-    function inLane(lane) { return state.filter(function (c) { return c.lane === lane; }).sort(byRank); }
+    function byOrd(a, b) { return a.ord - b.ord; }
+    function inLane(lane) { return state.filter(function (c) { return c.lane === lane; }).sort(byOrd); }
 
     /* ---- render ---- */
     function render() {
@@ -623,7 +589,7 @@
             '<div class="card-top"><button class="tick" type="button" aria-label="Select card"></button>' +
             '<span class="card-title">' + title + '</span></div>' +
             '<div class="card-foot"><span class="tag ' + card.cls + '">' + card.tag + '</span>' +
-            '<span class="rank">' + esc(card.rank) + '</span></div>';
+            '<span class="rank">' + esc(keyOf(card.ord)) + '</span></div>';
 
           el.querySelector('.tick').addEventListener('click', function (e) {
             e.stopPropagation();
@@ -679,14 +645,26 @@
       snapshot();
       var rest = inLane(lane).filter(function (c) { return ids.indexOf(c.id) === -1; });
       var at = Math.max(0, Math.min(index, rest.length));
-      var prev = at > 0 ? rest[at - 1].rank : null;
-      var next = at < rest.length ? rest[at].rank : null;
-      var key = rankBetween(prev, next);
 
+      /* one integer between the two neighbours; if the gap is used up, the
+         lane is renumbered and the placement retried */
+      function bounds(list, at) {
+        var prev = at > 0 ? list[at - 1].ord : 0;
+        var next = at < list.length ? list[at].ord : (list.length ? list[list.length - 1].ord + SPACING : SPACING);
+        return { prev: prev, next: next };
+      }
+      var b = bounds(rest, at);
+      if (b.next - b.prev < cards.length + 1) {
+        inLane(lane).forEach(function (c, i) { c.ord = (i + 1) * SPACING; });
+        rest = inLane(lane).filter(function (c) { return ids.indexOf(c.id) === -1; });
+        at = Math.max(0, Math.min(index, rest.length));
+        b = bounds(rest, at);
+      }
+
+      var step = (b.next - b.prev) / (cards.length + 1);
       cards.forEach(function (c, i) {
         c.lane = lane;
-        c.rank = i === 0 ? key : rankBetween(key, next);
-        key = c.rank;
+        c.ord = Math.floor(b.prev + step * (i + 1));
       });
       return true;
     }
@@ -828,7 +806,7 @@
     searchEl.addEventListener('input', render);
 
     resetBtn.addEventListener('click', function () {
-      seed(START_RANKS);
+      seed();
       searchEl.value = '';
       render();
       toast(toastEl, 'Board reset', 1400);

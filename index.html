@@ -10,7 +10,7 @@
 <meta property="og:description" content="VoiceAssistant, AI chat and kanban demos that run in the browser. No signup, no download.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c5cff'/%3E%3Cpath d='M16 7l7 9-7 9-7-9z' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
 <a class="skip" href="#demos">Skip to the demos</a>
@@ -231,8 +231,7 @@
           <ul class="points">
             <li>Drag any card; the rank chip on it changes — its neighbours' keys don't.</li>
             <li>“In progress” is capped at 3. Drop a fourth card and the lane turns red and refuses.</li>
-            <li>Tick two cards, move them together, then press <b>Undo</b> — both come back in one step.</li>
-          </ul>
+            <li>Tick two cards, move them together, then press <b>Undo</b> — both come back in one step.</li>          </ul>
           <div class="buy-row">
             <a class="btn btn-primary" href="https://stephencolor.gumroad.com/l/flutter-boardforge-kit" target="_blank" rel="noopener">Buy BoardForge Kit — $1.90</a>
             <a class="btn btn-ghost" href="https://github.com/StephenColor/flutter-boardforge-kit" target="_blank" rel="noopener">Screens &amp; README</a>
@@ -252,7 +251,7 @@
               <div class="lanes" id="lanes"></div>
               <div class="bulkbar" id="bulkbar">
                 <span id="bulkCount">Tap a card's circle to select</span>
-                <button type="button" data-move="Review" disabled>Move to Review</button>
+                <button type="button" data-move="Done" disabled>Move to Done</button>
                 <button type="button" id="undoBtn" disabled>Undo</button>
               </div>
               <div class="toast" id="boardToast" role="status"></div>
@@ -374,6 +373,6 @@
   </div>
 </footer>
 
-<script src="app.js?v=9" defer></script>
+<script src="app.js?v=10" defer></script>
 </body>
 </html>

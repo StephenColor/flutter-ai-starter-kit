@@ -70,7 +70,7 @@
       speaking: 'Speaking…',
       error: 'Microphone denied'
     };
-    var AMP = { idle: 0.07, listening: 0.95, thinking: 0.18, speaking: 0.8, error: 0.09 };
+    var AMP = { idle: 0.22, listening: 1, thinking: 0.2, speaking: 0.85, error: 0.12 };
 
     var BARS = 30;
     var bars = [];
@@ -81,15 +81,15 @@
     }
 
     var state = 'idle';
-    var amp = 0.07;
-    var target = 0.07;
+    var amp = 0.2;
+    var target = 0.2;
 
     function frame(t) {
       amp += (target - amp) * 0.12;
       for (var i = 0; i < BARS; i++) {
         var centre = 1 - Math.abs(i - (BARS - 1) / 2) / ((BARS - 1) / 2);
         var jitter = 0.55 + 0.45 * Math.sin(t / 240 + i * 0.75) + 0.26 * Math.sin(t / 95 + i * 1.9);
-        var h = Math.max(0.04, amp * (0.32 + centre * 0.95) * Math.abs(jitter));
+        var h = Math.max(0.05, amp * (0.32 + centre * 0.95) * Math.abs(jitter));
         bars[i].style.transform = 'scaleY(' + h.toFixed(3) + ')';
       }
       requestAnimationFrame(frame);

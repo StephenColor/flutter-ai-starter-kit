@@ -91,7 +91,7 @@ p{margin:0}
 .linkish:hover{color:#fff}
 
 /* ---------- hero ---------- */
-.hero{padding:64px 20px 26px;max-width:1000px}
+.hero{padding:64px 20px 26px}
 .eyebrow{
   display:flex;align-items:center;gap:8px;flex-wrap:wrap;
   font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#b9a7ff;font-weight:650;margin-bottom:16px;
@@ -383,7 +383,7 @@ p{margin:0}
 
 /* ---------- DEMO 3: BoardForge ---------- */
 .stage-wide{width:100%}
-.phone-wide{max-width:760px}
+.phone.phone-wide{max-width:760px}
 .screen.board{background:#0a0b11;color:#e9eaf3;height:clamp(500px,70vh,600px)}
 .b-head{display:flex;align-items:center;justify-content:space-between;padding:22px 16px 6px;flex:none}
 .b-title{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;letter-spacing:-.01em}
@@ -399,7 +399,9 @@ p{margin:0}
   flex:1 1 auto;min-height:0;display:grid;grid-auto-flow:column;
   grid-auto-columns:minmax(150px,1fr);gap:8px;padding:0 12px 8px;
   overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
+  scrollbar-width:none;-ms-overflow-style:none;
 }
+.lanes::-webkit-scrollbar{display:none}
 .lane{
   display:flex;flex-direction:column;min-height:0;border-radius:12px;padding:7px;
   background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.07);
@@ -509,6 +511,7 @@ p{margin:0}
   .demo-grid.flip .demo-copy{order:2;justify-self:end}
   .demo-grid.flip .stage{order:1}
   .phone{max-width:368px}
+  .phone.phone-wide{max-width:768px}
   .suite{grid-template-columns:1fr auto;padding:26px 30px}
   .hero{padding-top:76px}
 }

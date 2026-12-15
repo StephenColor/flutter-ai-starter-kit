@@ -129,6 +129,36 @@ section[id]{scroll-margin-top:84px}
   background:linear-gradient(135deg,var(--brand),var(--brand-2));transform:rotate(45deg);
 }
 .buy-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.or-suite{
+  align-self:center;color:#c4b5fd;font-size:12.5px;font-weight:600;
+  text-decoration:underline;text-decoration-color:rgba(196,181,253,.35);text-underline-offset:3px;
+  padding:8px 2px;border-radius:8px;
+}
+.or-suite:hover{color:#fff;text-decoration-color:rgba(255,255,255,.5)}
+
+/* step header above each demo, so the page reads as a 3-stop tour */
+.demo-jump{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;
+  margin-bottom:22px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.055);
+}
+.demo-step{
+  font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#8f93a8;font-weight:700;
+}
+.demo-jump a{color:#c4b5fd;font-size:12.5px;font-weight:600}
+.demo-jump a:hover{color:#fff}
+
+/* mobile-only purchase bar: the shelf and the bundle follow you down the page */
+.buybar{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  background:rgba(10,10,16,.88);backdrop-filter:saturate(150%) blur(14px);
+  -webkit-backdrop-filter:saturate(150%) blur(14px);
+  border-top:1px solid rgba(255,255,255,.09);
+  padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+}
+.buybar[hidden]{display:none}
+.buybar-in{display:flex;align-items:center;justify-content:center;gap:8px;max-width:1180px;margin:0 auto}
+.buybar .btn-sm{height:38px;padding:0 14px;font-size:12px;flex:1 1 auto;max-width:230px}
+body.buybar-on{padding-bottom:66px}
 
 .stage{display:flex;justify-content:center;align-items:center;min-width:0}
 
@@ -520,6 +550,9 @@ section[id]{scroll-margin-top:84px}
   .phone.phone-wide{max-width:768px}
   .suite{grid-template-columns:1fr auto;padding:26px 30px}
   .hero{padding-top:76px}
+  /* a roomy desktop has the shelf one click away in the top bar */
+  .buybar{display:none}
+  body.buybar-on{padding-bottom:0}
 }
 @media (max-width:760px){
   .nav{display:none}

@@ -10,7 +10,7 @@
 <meta property="og:description" content="VoiceAssistant, AI chat and kanban demos that run in the browser. No signup, no download.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c5cff'/%3E%3Cpath d='M16 7l7 9-7 9-7-9z' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
 <a class="skip" href="#demos">Skip to the demos</a>
@@ -57,6 +57,10 @@
 
     <!-- ================= DEMO 1 · VOICEMODE ================= -->
     <section class="demo" id="voicemode">
+      <nav class="demo-jump" aria-label="Demo 1 of 3">
+        <span class="demo-step">Demo 01 of 03 · VoiceMode</span>
+        <a href="#ai-chat">Next: the AI chat demo →</a>
+      </nav>
       <div class="demo-grid">
         <div class="demo-copy">
           <p class="eyebrow">Demo 01 · VoiceMode Kit</p>
@@ -75,6 +79,7 @@
           <div class="buy-row">
             <a class="btn btn-primary" href="https://stephencolor.gumroad.com/l/flutter-voice-mode-kit" target="_blank" rel="noopener">Buy VoiceMode Kit — $1.90</a>
             <a class="btn btn-ghost" href="https://github.com/StephenColor/flutter-voice-mode-kit" target="_blank" rel="noopener">Screens &amp; README</a>
+            <a class="or-suite" href="https://stephencolor.gumroad.com/l/flutter-production-suite" target="_blank" rel="noopener">or all ten kits for $14.90 →</a>
           </div>
         </div>
 
@@ -129,6 +134,10 @@
 
     <!-- ================= DEMO 2 · AI STARTER ================= -->
     <section class="demo" id="ai-chat">
+      <nav class="demo-jump" aria-label="Demo 2 of 3">
+        <span class="demo-step">Demo 02 of 03 · AI Starter</span>
+        <a href="#kanban">Next: the kanban demo →</a>
+      </nav>
       <div class="demo-grid flip">
         <div class="demo-copy">
           <p class="eyebrow">Demo 02 · AI Starter Kit</p>
@@ -147,6 +156,7 @@
           <div class="buy-row">
             <a class="btn btn-primary" href="https://stephencolor.gumroad.com/l/flutter-ai-starter-kit" target="_blank" rel="noopener">Buy AI Starter Kit — $1.90</a>
             <a class="btn btn-ghost" href="https://github.com/StephenColor/flutter-ai-starter-kit" target="_blank" rel="noopener">Screens &amp; README</a>
+            <a class="or-suite" href="https://stephencolor.gumroad.com/l/flutter-production-suite" target="_blank" rel="noopener">or all ten kits for $14.90 →</a>
           </div>
         </div>
 
@@ -218,6 +228,10 @@
 
     <!-- ================= DEMO 3 · BOARDFORGE ================= -->
     <section class="demo" id="kanban">
+      <nav class="demo-jump" aria-label="Demo 3 of 3">
+        <span class="demo-step">Demo 03 of 03 · BoardForge</span>
+        <a href="#shop">Next: all ten kits →</a>
+      </nav>
       <div class="demo-grid">
         <div class="demo-copy">
           <p class="eyebrow">Demo 03 · BoardForge Kit</p>
@@ -235,6 +249,7 @@
           <div class="buy-row">
             <a class="btn btn-primary" href="https://stephencolor.gumroad.com/l/flutter-boardforge-kit" target="_blank" rel="noopener">Buy BoardForge Kit — $1.90</a>
             <a class="btn btn-ghost" href="https://github.com/StephenColor/flutter-boardforge-kit" target="_blank" rel="noopener">Screens &amp; README</a>
+            <a class="or-suite" href="https://stephencolor.gumroad.com/l/flutter-production-suite" target="_blank" rel="noopener">or all ten kits for $14.90 →</a>
           </div>
         </div>
 
@@ -272,7 +287,7 @@
         <p class="lede sm">Zero third-party dependencies, commercial licence, full source ZIP. Ten separate projects — or one bundle for less than buying eight of them.</p>
       </div>
 
-      <a class="suite" href="https://stephencolor.gumroad.com/l/wfuvb" target="_blank" rel="noopener">
+      <a class="suite" href="https://stephencolor.gumroad.com/l/flutter-production-suite" target="_blank" rel="noopener">
         <div class="suite-copy">
           <p class="suite-kicker">Flutter Production Suite · 10-in-1</p>
           <h3>Every kit above, in one ZIP<span class="suite-price">$14.90</span></h3>
@@ -373,6 +388,14 @@
   </div>
 </footer>
 
-<script src="app.js?v=12" defer></script>
+<div class="buybar" id="buyBar" hidden>
+  <div class="buybar-in">
+    <a class="btn btn-ghost btn-sm" href="#shop">10 kits · $1.90 each</a>
+    <a class="btn btn-primary btn-sm" href="https://stephencolor.gumroad.com/l/flutter-production-suite" target="_blank" rel="noopener">All ten · $14.90</a>
+  </div>
+</div>
+
+<script src="app.js?v=13" defer></script>
+<script src="buybar.js?v=13" defer></script>
 </body>
 </html>

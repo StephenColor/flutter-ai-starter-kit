@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>audit 375x812</title>
+<style>
+  body{margin:0;background:#111;color:#eee;font:13px/1.5 -apple-system,system-ui,sans-serif}
+  #wrap{display:flex;gap:16px;padding:12px}
+  #frame{width:375px;height:812px;border:1px solid #444;flex:0 0 auto;background:#000}
+  #out{white-space:pre-wrap;font:11px/1.45 ui-monospace,Menlo,monospace;max-width:760px}
+  .ok{color:#7ee08a}.bad{color:#ff8a8a}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <iframe id="frame" src="./" title="site at 375 wide"></iframe>
+  <div id="out">running…</div>
+</div>
+<script>
+(function () {
+  var out = document.getElementById('out');
+  var frame = document.getElementById('frame');
+  var report = {};
+
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  function measure() {
+    var d = frame.contentDocument;
+    var w = frame.contentWindow;
+    var vw = d.documentElement.clientWidth;
+    var wide = [];
+    Array.prototype.forEach.call(d.querySelectorAll('body *'), function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) return;
+      if (r.left < -1000) return;
+      if (r.right > vw + 1) {
+        wide.push({
+          tag: el.tagName.toLowerCase(),
+          cls: String(el.className || '').slice(0, 30),
+          w: Math.round(r.width),
+          right: Math.round(r.right)
+        });
+      }
+    });
+    var small = {};
+    Array.prototype.forEach.call(d.querySelectorAll('body *'), function (el) {
+      var t = (el.textContent || '').trim();
+      if (t.length < 3 || el.children.length) return;
+      var fs = parseFloat(w.getComputedStyle(el).fontSize);
+      if (fs < 11) {
+        var k = String(el.className || el.tagName).split(' ')[0] + '@' + fs.toFixed(1);
+        small[k] = (small[k] || 0) + 1;
+      }
+    });
+    return {
+      vw: vw,
+      scrollWidth: d.documentElement.scrollWidth,
+      bodyScrollWidth: d.body.scrollWidth,
+      innerHeight: w.innerHeight,
+      wideCount: wide.length,
+      wide: wide.slice(0, 10),
+      smallText: small
+    };
+  }
+
+  async function run() {
+    await new Promise(function (r) { frame.addEventListener('load', r, { once: true }); });
+    await wait(900);
+    var d = frame.contentDocument, w = frame.contentWindow;
+
+    report.top = measure();
+    report.pageHeight = d.documentElement.scrollHeight;
+
+    // the step headers and the bundle link at each buy point
+    report.demoJumps = d.querySelectorAll('.demo-jump').length;
+    report.demoJumpText = Array.prototype.map.call(d.querySelectorAll('.demo-step'), function (e) { return e.textContent.trim(); });
+    report.orSuiteLinks = d.querySelectorAll('.or-suite').length;
+    report.orSuiteHref = Array.prototype.map.call(d.querySelectorAll('.or-suite'), function (a) { return a.getAttribute('href'); }).slice(0, 1);
+    report.suiteHref = (d.querySelector('.suite') || {}).getAttribute ? d.querySelector('.suite').getAttribute('href') : null;
+
+    // the mobile purchase bar: hidden at the top, shown once the hero is gone
+    var bar = d.getElementById('buyBar');
+    report.buyBarAtTop = bar ? (bar.hidden ? 'hidden' : 'visible') : 'missing';
+
+    // scroll the iframe itself, the way a thumb does
+    d.getElementById('voicemode').scrollIntoView({ block: 'start' });
+    await wait(600);
+    report.buyBarAtDemo = bar ? (bar.hidden ? 'hidden' : 'visible') : 'missing';
+    if (bar && !bar.hidden) {
+      var br = bar.getBoundingClientRect();
+      report.buyBarBox = { h: Math.round(br.height), top: Math.round(br.top), bottom: Math.round(br.bottom) };
+      report.buyBarBg = d.body.classList.contains('buybar-on');
+      var centre = d.elementFromPoint(187, Math.round(br.top) - 6);
+      report.pointAboveBar = centre ? centre.tagName.toLowerCase() + '.' + String(centre.className || '').slice(0, 20) : 'none';
+    }
+    report.atDemo = measure();
+
+    // demo 1 responds to a tap
+    var orb = d.getElementById('orb');
+    var before = orb.getAttribute('data-state');
+    d.getElementById('micBtn').click();
+    await wait(1200);
+    report.voice = { before: before, afterTap: orb.getAttribute('data-state') };
+
+    // demo 2 sends a message and streams
+    d.getElementById('ai-chat').scrollIntoView({ block: 'start' });
+    await wait(300);
+    var input = d.getElementById('chatInput');
+    input.value = 'Show me a Dart widget for a mirrored waveform';
+    d.getElementById('composer').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
+    await wait(4200);
+    report.chat = {
+      messages: d.querySelectorAll('#msgs .msg').length,
+      quota: (d.getElementById('quotaText') || {}).textContent,
+      codeCards: d.querySelectorAll('.codecard').length
+    };
+    report.atChat = measure();
+
+    // demo 3 renders lanes and cards
+    d.getElementById('kanban').scrollIntoView({ block: 'start' });
+    await wait(300);
+    report.board = {
+      lanes: Array.prototype.map.call(d.querySelectorAll('.lane'), function (l) { return l.dataset.lane + ':' + l.querySelectorAll('.card').length; }),
+      cards: d.querySelectorAll('.card').length,
+      lanesScroll: (function () { var l = d.getElementById('lanes'); return { scrollWidth: l.scrollWidth, clientWidth: l.clientWidth }; })()
+    };
+    report.atBoard = measure();
+
+    // the shelf
+    d.getElementById('shop').scrollIntoView({ block: 'start' });
+    await wait(400);
+    report.shelf = {
+      kits: d.querySelectorAll('#kitList .kit').length,
+      prices: Array.prototype.map.call(d.querySelectorAll('#kitList .kit-price'), function (e) { return e.textContent.trim(); }),
+      buyBarAtShop: bar ? (bar.hidden ? 'hidden' : 'visible') : 'missing'
+    };
+    report.atShelf = measure();
+    report.full = measure();
+
+    var fails = [];
+    [['top', report.top], ['atDemo', report.atDemo], ['atChat', report.atChat], ['atBoard', report.atBoard], ['atShelf', report.atShelf]]
+      .forEach(function (pair) {
+        var m = pair[1];
+        if (m.wideCount) fails.push(pair[0] + ': ' + m.wideCount + ' elements past ' + m.vw + 'px');
+        if (m.scrollWidth > m.vw + 1) fails.push(pair[0] + ': document scrollWidth ' + m.scrollWidth + ' > ' + m.vw);
+        if (Object.keys(m.smallText).length) fails.push(pair[0] + ': small text ' + JSON.stringify(m.smallText));
+      });
+    if (report.buyBarAtTop !== 'hidden') fails.push('buy bar visible at the top');
+    if (report.buyBarAtDemo !== 'visible') fails.push('buy bar did not appear over the demos');
+    if (report.buyBarAtShop !== 'hidden') fails.push('buy bar still shown at the shelf');
+    if (report.voice.afterTap !== 'listening') fails.push('voice demo did not start: ' + report.voice.afterTap);
+    if (!report.chat.messages) fails.push('chat demo produced no messages');
+    if (!report.board.cards) fails.push('board demo rendered no cards');
+
+    report.failures = fails;
+    out.textContent = (fails.length ? 'FAIL\n' + fails.join('\n') : 'PASS: no overflow, no small text, all three demos alive, buy bar behaves') +
+      '\n\n' + JSON.stringify(report, null, 1);
+    out.className = fails.length ? 'bad' : 'ok';
+    window.__audit = report;
+  }
+
+  run();
+})();
+</script>
+</body>
+</html>

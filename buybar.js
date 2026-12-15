@@ -9,12 +9,21 @@
 
   var sentinel = document.getElementById('bbSentinel');
   var shop = document.getElementById('shop');
-  var pastHero = false;
-  var atShop = false;
   var shown = false;
 
+  function pastHero() {
+    if (sentinel) return sentinel.getBoundingClientRect().bottom < 0;
+    return window.pageYOffset > 320;
+  }
+
+  function atShop() {
+    if (!shop) return false;
+    var r = shop.getBoundingClientRect();
+    return r.top < window.innerHeight * 0.9 && r.bottom > window.innerHeight * 0.1;
+  }
+
   function apply() {
-    var show = pastHero && !atShop;
+    var show = pastHero() && !atShop();
     if (show === shown) return;
     shown = show;
     bar.hidden = !show;
@@ -22,23 +31,25 @@
     else { document.body.classList.remove('buybar-on'); }
   }
 
-  // A 1px sentinel sits between the hero and the demos. When it has scrolled
-  // above the viewport, the reader is inside the demos and the bar earns its
-  // place at the bottom of the screen.
-  if (sentinel && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      var e = entries[0];
-      pastHero = !e.isIntersecting && e.boundingClientRect.top < 0;
+  var queued = false;
+  function onScroll() {
+    if (queued) return;
+    queued = true;
+    (window.requestAnimationFrame || function (f) { setTimeout(f, 16); })(function () {
+      queued = false;
       apply();
-    }, { threshold: 0 }).observe(sentinel);
+    });
   }
 
-  if (shop && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      atShop = entries[0].isIntersecting;
-      apply();
-    }, { threshold: 0.04 }).observe(shop);
+  // Scroll events are dispatched at the scrolling element and do not bubble, so
+  // listen in the capture phase at the document, the scrolling element and the
+  // window - one of the three always sees a scroll.
+  document.addEventListener('scroll', onScroll, { passive: true, capture: true });
+  if (document.scrollingElement) {
+    document.scrollingElement.addEventListener('scroll', onScroll, { passive: true, capture: true });
   }
-
+  window.addEventListener('scroll', onScroll, { passive: true, capture: true });
+  window.addEventListener('resize', onScroll);
+  window.addEventListener('load', apply);
   apply();
 })();

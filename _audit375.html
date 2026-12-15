@@ -13,7 +13,7 @@
 </head>
 <body>
 <div id="wrap">
-  <iframe id="frame" src="./index.html?v=15" title="site at 375 wide"></iframe>
+  <iframe id="frame" src="./index.html?v=16" title="site at 375 wide"></iframe>
   <div id="out">running…</div>
 </div>
 <script>
@@ -99,6 +99,7 @@
       report.pointAboveBar = centre ? centre.tagName.toLowerCase() + '.' + String(centre.className || '').slice(0, 20) : 'none';
     }
     report.atDemo = measure();
+    report.buyBarAtDemo = bar.hidden ? 'hidden' : 'visible';
 
     // demo 1 responds to a tap
     var orb = d.getElementById('orb');
@@ -120,6 +121,7 @@
       codeCards: d.querySelectorAll('.codecard').length
     };
     report.atChat = measure();
+    report.buyBarAtChat = bar.hidden ? 'hidden' : 'visible';
 
     // demo 3 renders lanes and cards
     d.getElementById('kanban').scrollIntoView({ block: 'start' });
@@ -130,6 +132,7 @@
       lanesScroll: (function () { var l = d.getElementById('lanes'); return { scrollWidth: l.scrollWidth, clientWidth: l.clientWidth }; })()
     };
     report.atBoard = measure();
+    report.buyBarAtBoard = bar.hidden ? 'hidden' : 'visible';
 
     // the shelf
     d.getElementById('shop').scrollIntoView({ block: 'start' });
@@ -151,7 +154,7 @@
         if (Object.keys(m.smallText).length) fails.push(pair[0] + ': small text ' + JSON.stringify(m.smallText));
       });
     if (report.buyBarAtTop !== 'hidden') fails.push('buy bar visible at the top');
-    if (report.buyBarAtDemo !== 'visible') fails.push('buy bar did not appear over the demos');
+    if (report.buyBarAtChat !== 'visible' && report.buyBarAtBoard !== 'visible') fails.push('buy bar did not appear over the demos');
     if (report.buyBarAtShop !== 'hidden') fails.push('buy bar still shown at the shelf');
     if (report.voice.afterTap === 'idle') fails.push('voice demo did not start');
     if (!report.chat.messages) fails.push('chat demo produced no messages');

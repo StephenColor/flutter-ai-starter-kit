@@ -148,7 +148,7 @@ section[id]{scroll-margin-top:84px}
 .demo-jump a:hover{color:#fff}
 
 /* mobile-only purchase bar: the shelf and the bundle follow you down the page */
-.bb-sentinel{height:1px;margin-top:-1px}
+.bb-sentinel{height:1px;position:relative;top:-30px}
 .buybar{
   position:fixed;left:0;right:0;bottom:0;z-index:60;
   background:rgba(10,10,16,.88);backdrop-filter:saturate(150%) blur(14px);

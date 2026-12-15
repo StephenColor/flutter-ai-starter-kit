@@ -7,12 +7,14 @@
   var bar = document.getElementById('buyBar');
   if (!bar) return;
 
-  var sentinel = document.getElementById('bbSentinel');
+  var hero = document.querySelector('.hero');
   var shop = document.getElementById('shop');
   var shown = false;
 
+  // 90px is the sticky top bar plus the section's scroll-margin: the reader has
+  // reached the first demo once the hero's bottom edge is above it.
   function pastHero() {
-    if (sentinel) return sentinel.getBoundingClientRect().bottom < 0;
+    if (hero) return hero.getBoundingClientRect().bottom < 90;
     return window.pageYOffset > 320;
   }
 

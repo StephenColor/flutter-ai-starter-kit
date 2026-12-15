@@ -7,43 +7,38 @@
   var bar = document.getElementById('buyBar');
   if (!bar) return;
 
-  var hero = document.querySelector('.hero');
+  var sentinel = document.getElementById('bbSentinel');
   var shop = document.getElementById('shop');
+  var pastHero = false;
   var atShop = false;
   var shown = false;
-  var queued = false;
 
-  function apply(show) {
+  function apply() {
+    var show = pastHero && !atShop;
     if (show === shown) return;
     shown = show;
     bar.hidden = !show;
-    document.body.classList.toggle('buybar-on', show);
+    if (show) { document.body.classList.add('buybar-on'); }
+    else { document.body.classList.remove('buybar-on'); }
   }
 
-  function update() {
-    // "past the hero" is a scroll position, not an intersection: the hero is
-    // tall, and a finger that has started the first demo has left it behind.
-    var past = hero ? hero.getBoundingClientRect().bottom <= 8 : window.pageYOffset > 320;
-    apply(past && !atShop);
-  }
-
-  function onScroll() {
-    if (queued) return;
-    queued = true;
-    window.requestAnimationFrame(function () {
-      queued = false;
-      update();
-    });
+  // A 1px sentinel sits between the hero and the demos. When it has scrolled
+  // above the viewport, the reader is inside the demos and the bar earns its
+  // place at the bottom of the screen.
+  if (sentinel && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      var e = entries[0];
+      pastHero = !e.isIntersecting && e.boundingClientRect.top < 0;
+      apply();
+    }, { threshold: 0 }).observe(sentinel);
   }
 
   if (shop && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
       atShop = entries[0].isIntersecting;
-      update();
-    }, { threshold: 0.05 }).observe(shop);
+      apply();
+    }, { threshold: 0.04 }).observe(shop);
   }
 
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', update);
-  update();
+  apply();
 })();

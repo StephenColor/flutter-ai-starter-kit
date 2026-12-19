@@ -16,7 +16,7 @@
 
 | Store | Price | Listing |
 | --- | --- | --- |
-| **Gumroad** (one-time purchase, source ZIP included) | **$2.90** | [stephencolor.gumroad.com/l/flutter-ai-starter-kit](https://stephencolor.gumroad.com/l/flutter-ai-starter-kit) |
+| **Gumroad** (one-time purchase, source ZIP included) | **$1.90** | [stephencolor.gumroad.com/l/flutter-ai-starter-kit](https://stephencolor.gumroad.com/l/flutter-ai-starter-kit) |
 
 One onboarding flow, end to end (onboarding → sign in / sign up), and one chat
 turn into the paywall (streaming reply → code card → free quota runs out →
@@ -237,7 +237,7 @@ copy and the money follow.
 ## The Flutter Production Suite
 
 Ten zero-dependency Flutter kits, 1,676 tests between them. This one is part of the series — the
-[10-in-1 bundle](https://stephencolor.gumroad.com/l/flutter-production-suite) is all ten for **$14.90**, against $29.00 bought one at a time.
+[10-in-1 bundle](https://stephencolor.gumroad.com/l/flutter-production-suite) is all ten for **$14.90**, against $19.00 bought one at a time.
 
 <p align="center">
   <a href="https://stephencolor.gumroad.com/l/flutter-production-suite">

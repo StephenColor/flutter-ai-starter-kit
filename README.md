@@ -12,7 +12,7 @@
 
 > This repository is the product page. It contains the README, the commercial
 > licence and the screenshots, not the source. The full Flutter project — 15
-> Dart files, 31 widget tests — is sold under a commercial licence:
+> Dart files, 33 widget tests — is sold under a commercial licence:
 
 | Store | Price | Listing |
 | --- | --- | --- |
@@ -175,19 +175,20 @@ getters and setters and nothing in the screens changes.
 
 ## Verified
 
-- **31 widget tests, one file** (`test/smoke_test.dart`) — `flutter test`: all pass.
+- **33 widget tests, one file** (`test/smoke_test.dart`) — `flutter test`: all pass.
   They cover the smoke flow (onboarding → sign in → chat → paywall unlocks Pro),
   streaming and the code card, the language switch at runtime, the auth-tab and
-  onboarding-dot transitions, 320 / 360 / 430 dp with no overflow, 1.3× text
-  scale, wide screens, status-bar legibility in both themes, and every keyboard
-  dismissal path (send button, keyboard action, blank space, list drag, model
-  sheet).
+  onboarding-dot transitions, 320 / 360 / 430 dp with no overflow, 320 dp from
+  1.3× to 3.0× text scale, switching between email and phone clearing the
+  previous field error, wide screens, status-bar legibility in both themes, and
+  every keyboard dismissal path (send button, keyboard action, blank space, list
+  drag, model sheet).
 - `flutter analyze`: **0 issues** (Flutter 3.50.0 / Dart 3.14.0).
 - **No third-party packages**: state is `ChangeNotifier` + `InheritedNotifier`,
   and the only pub dependency is `intl`, pinned by the SDK's own
   `flutter_localizations`. No provider, bloc, getx, `google_fonts` or UI kit, so
   `flutter pub get` cannot drift.
-- 15 Dart files, ~4,560 lines, in five screens plus models, theme, strings,
+- 15 Dart files, ~4,600 lines, in five screens plus models, theme, strings,
   state and four reusable widgets.
 
 ## Requirements
@@ -236,7 +237,7 @@ copy and the money follow.
 
 ## The Flutter Production Suite
 
-Ten zero-dependency Flutter kits, 1,699 tests between them. This one is part of the series — the
+Ten zero-dependency Flutter kits, 1,731 tests between them. This one is part of the series — the
 [10-in-1 bundle](https://stephencolor.gumroad.com/l/flutter-production-suite) is all ten for **$14.90**, against $19.00 bought one at a time.
 
 <p align="center">

@@ -10,7 +10,7 @@
 
 [![AI Starter Kit for Flutter —— 五屏总览](showcase/5-screens-overview.png)](https://stephencolor.gumroad.com/l/flutter-ai-starter-kit)
 
-> 本仓库是产品展示页 —— 只放说明文档、商业许可和截图，**不含任何源代码**。完整 Flutter 工程（`lib/` 下 15 个 Dart 文件、4,558 行，1 个测试文件 31 项 widget 测试）作为付费套件出售。
+> 本仓库是产品展示页 —— 只放说明文档、商业许可和截图，**不含任何源代码**。完整 Flutter 工程（`lib/` 下 15 个 Dart 文件、4,598 行，1 个测试文件 33 项 widget 测试）作为付费套件出售。
 
 | 渠道 | 价格 | 商品页 |
 | --- | --- | --- |
@@ -153,10 +153,10 @@ setState(() {});
 
 ## 质量基线与实测数据
 
-- **31 项 widget 测试，单个测试文件**（`test/smoke_test.dart`），`flutter test` 全部通过。覆盖主链路（引导 → 登录 → 对话 → 付费墙解锁 Pro）、流式回复与代码卡片、运行中切语言、登录页与引导页指示器的切换动画、320 / 360 / 430 dp 无溢出、1.3 倍字号、宽屏、两种主题下的状态栏字色，以及每一条键盘收起路径（发送按钮、键盘发送键、点空白处、拖列表、开模型弹层）
+- **33 项 widget 测试，单个测试文件**（`test/smoke_test.dart`），`flutter test` 全部通过。覆盖主链路（引导 → 登录 → 对话 → 付费墙解锁 Pro）、流式回复与代码卡片、运行中切语言、登录页与引导页指示器的切换动画、320 / 360 / 430 dp 无溢出、320dp 下 1.3× 到 3.0× 字号、邮箱 / 手机号切换会清除另一方式的旧校验错误、宽屏、两种主题下的状态栏字色，以及每一条键盘收起路径（发送按钮、键盘发送键、点空白处、拖列表、开模型弹层）
 - `flutter analyze`：**0 issues**（Flutter 3.50.0 / Dart 3.14.0）
 - **没有第三方包**：状态用 `ChangeNotifier` + `InheritedNotifier`，唯一的 pub 依赖是 `intl`，由 SDK 自带的 `flutter_localizations` 锁定。没有 provider、bloc、getx、`google_fonts` 或 UI 套件，所以 `flutter pub get` 不会漂移
-- 15 个 Dart 文件、约 4,560 行：五个页面 + 模型、主题、文案、状态层与四个复用组件
+- 15 个 Dart 文件、约 4,600 行：五个页面 + 模型、主题、文案、状态层与四个复用组件
 
 ## 环境要求
 
@@ -196,7 +196,7 @@ setState(() {});
 
 ## Flutter Production Suite 全家桶
 
-十款零依赖 Flutter 套件，合计 1,699 项测试。本仓是其中之一——[10-in-1 全家桶](https://stephencolor.gumroad.com/l/flutter-production-suite) 一次拿到全部十款，**$14.90**，逐款单买则要 $19.00。
+十款零依赖 Flutter 套件，合计 1,731 项测试。本仓是其中之一——[10-in-1 全家桶](https://stephencolor.gumroad.com/l/flutter-production-suite) 一次拿到全部十款，**$14.90**，逐款单买则要 $19.00。
 
 <p align="center">
   <a href="https://stephencolor.gumroad.com/l/flutter-production-suite">

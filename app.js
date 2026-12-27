@@ -473,7 +473,7 @@
         trialLink = document.createElement('a');
         trialLink.className = 'btn btn-ghost btn-block';
         trialLink.style.marginTop = '10px';
-        trialLink.href = 'https://stephencolor.gumroad.com/l/flutter-ai-starter-kit';
+        trialLink.href = 'https://stephencolor.gumroad.com/l/flutter-ai-starter-kit?utm_source=ghpages&utm_medium=demo&utm_campaign=flutter-suite';
         trialLink.target = '_blank';
         trialLink.rel = 'noopener';
         trialLink.textContent = 'In the real kit this calls your store — buy it for $1.90 →';

@@ -8,13 +8,13 @@
 
 **一个 AI 对话 App 该有的全部界面，五屏做完** —— 引导页、登录、流式对话、订阅付费墙、设置；深浅双主题，中英运行中切换，零第三方依赖。
 
-[![AI Starter Kit for Flutter —— 五屏总览](showcase/5-screens-overview.png)](https://stephencolor.gumroad.com/l/flutter-ai-starter-kit)
+[![AI Starter Kit for Flutter —— 五屏总览](showcase/5-screens-overview.png)](https://stephencolor.gumroad.com/l/flutter-ai-starter-kit?utm_source=github&utm_medium=repo&utm_campaign=flutter-ai-starter-kit)
 
 > 本仓库是产品展示页 —— 只放说明文档、商业许可和截图，**不含任何源代码**。完整 Flutter 工程（`lib/` 下 15 个 Dart 文件、4,598 行，1 个测试文件 33 项 widget 测试）作为付费套件出售。
 
 | 渠道 | 价格 | 商品页 |
 | --- | --- | --- |
-| **Gumroad**（一次买断，含源码 ZIP） | **$1.90** | [stephencolor.gumroad.com/l/flutter-ai-starter-kit](https://stephencolor.gumroad.com/l/flutter-ai-starter-kit) |
+| **Gumroad**（一次买断，含源码 ZIP） | **$1.90** | [stephencolor.gumroad.com/l/flutter-ai-starter-kit](https://stephencolor.gumroad.com/l/flutter-ai-starter-kit?utm_source=github&utm_medium=repo&utm_campaign=flutter-ai-starter-kit) |
 
 引导页 → 登录 / 注册的完整走位，以及一次对话走到付费墙（流式回复 → 代码卡片 → 免费额度用完 → 唤起升级）：
 
@@ -184,22 +184,22 @@ setState(() {});
 
 ## 链接
 
-- Gumroad：https://stephencolor.gumroad.com/l/flutter-ai-starter-kit
-- 商店主页：https://stephencolor.gumroad.com
+- Gumroad：https://stephencolor.gumroad.com/l/flutter-ai-starter-kit?utm_source=github&utm_medium=repo&utm_campaign=flutter-ai-starter-kit
+- 商店主页：https://stephencolor.gumroad.com?utm_source=github&utm_medium=repo&utm_campaign=flutter-ai-starter-kit
 - 同系列：
-  - VoiceMode Kit —— 全屏语音助手界面：[GitHub](https://github.com/StephenColor/flutter-voice-mode-kit) · [Gumroad](https://stephencolor.gumroad.com/l/flutter-voice-mode-kit)
-  - StreamKit —— AI 对话的流式 Markdown 渲染：[GitHub](https://github.com/StephenColor/flutter-streaming-markdown-kit) · [Gumroad](https://stephencolor.gumroad.com/l/flutter-streaming-markdown-kit)
-  - PaywallFlow Kit —— 六套付费墙模板：[GitHub](https://github.com/StephenColor/flutter-paywall-flow-kit) · [Gumroad](https://stephencolor.gumroad.com/l/flutter-paywall-flow-kit)
+  - VoiceMode Kit —— 全屏语音助手界面：[GitHub](https://github.com/StephenColor/flutter-voice-mode-kit) · [Gumroad](https://stephencolor.gumroad.com/l/flutter-voice-mode-kit?utm_source=github&utm_medium=repo&utm_campaign=flutter-ai-starter-kit)
+  - StreamKit —— AI 对话的流式 Markdown 渲染：[GitHub](https://github.com/StephenColor/flutter-streaming-markdown-kit) · [Gumroad](https://stephencolor.gumroad.com/l/flutter-streaming-markdown-kit?utm_source=github&utm_medium=repo&utm_campaign=flutter-ai-starter-kit)
+  - PaywallFlow Kit —— 六套付费墙模板：[GitHub](https://github.com/StephenColor/flutter-paywall-flow-kit) · [Gumroad](https://stephencolor.gumroad.com/l/flutter-paywall-flow-kit?utm_source=github&utm_medium=repo&utm_campaign=flutter-ai-starter-kit)
 - 开发手记：https://dev.to/stephencolor/building-a-streaming-ai-chat-app-in-flutter-with-zero-state-management-dependencies-33g2
 
 ---
 
 ## Flutter Production Suite 全家桶
 
-十款零依赖 Flutter 套件，合计 1,731 项测试。本仓是其中之一——[10-in-1 全家桶](https://stephencolor.gumroad.com/l/flutter-production-suite) 一次拿到全部十款，**$14.90**，逐款单买则要 $19.00。
+十款零依赖 Flutter 套件，合计 1,731 项测试。本仓是其中之一——[10-in-1 全家桶](https://stephencolor.gumroad.com/l/flutter-production-suite?utm_source=github&utm_medium=repo&utm_campaign=flutter-ai-starter-kit) 一次拿到全部十款，**$14.90**，逐款单买则要 $19.00。
 
 <p align="center">
-  <a href="https://stephencolor.gumroad.com/l/flutter-production-suite">
+  <a href="https://stephencolor.gumroad.com/l/flutter-production-suite?utm_source=github&utm_medium=repo&utm_campaign=flutter-ai-starter-kit">
     <img src="showcase/series-cover-1280x720.png" alt="Flutter Production Suite 十款套件" width="880">
   </a>
 </p>

@@ -8,7 +8,7 @@
 
 **The whole surface of an AI chat app in five screens — onboarding, auth, streaming chat, subscription paywall, settings — light and dark, Chinese and English at runtime, no third-party dependencies.**
 
-[![AI Starter Kit — five screens](showcase/5-screens-overview.png)](https://stephencolor.gumroad.com/l/flutter-ai-starter-kit)
+[![AI Starter Kit — five screens](showcase/5-screens-overview.png)](https://stephencolor.gumroad.com/l/flutter-ai-starter-kit?utm_source=github&utm_medium=repo&utm_campaign=flutter-ai-starter-kit)
 
 > This repository is the product page. It contains the README, the commercial
 > licence and the screenshots, not the source. The full Flutter project — 15
@@ -16,7 +16,7 @@
 
 | Store | Price | Listing |
 | --- | --- | --- |
-| **Gumroad** (one-time purchase, source ZIP included) | **$1.90** | [stephencolor.gumroad.com/l/flutter-ai-starter-kit](https://stephencolor.gumroad.com/l/flutter-ai-starter-kit) |
+| **Gumroad** (one-time purchase, source ZIP included) | **$1.90** | [stephencolor.gumroad.com/l/flutter-ai-starter-kit](https://stephencolor.gumroad.com/l/flutter-ai-starter-kit?utm_source=github&utm_medium=repo&utm_campaign=flutter-ai-starter-kit) |
 
 One onboarding flow, end to end (onboarding → sign in / sign up), and one chat
 turn into the paywall (streaming reply → code card → free quota runs out →
@@ -225,12 +225,12 @@ copy and the money follow.
 
 ## Links
 
-- Gumroad: https://stephencolor.gumroad.com/l/flutter-ai-starter-kit
-- Store: https://stephencolor.gumroad.com
+- Gumroad: https://stephencolor.gumroad.com/l/flutter-ai-starter-kit?utm_source=github&utm_medium=repo&utm_campaign=flutter-ai-starter-kit
+- Store: https://stephencolor.gumroad.com?utm_source=github&utm_medium=repo&utm_campaign=flutter-ai-starter-kit
 - Same series:
-  - VoiceMode Kit — the full-screen voice assistant: [GitHub](https://github.com/StephenColor/flutter-voice-mode-kit) · [Gumroad](https://stephencolor.gumroad.com/l/flutter-voice-mode-kit)
-  - StreamKit — streamed markdown for AI chat: [GitHub](https://github.com/StephenColor/flutter-streaming-markdown-kit) · [Gumroad](https://stephencolor.gumroad.com/l/flutter-streaming-markdown-kit)
-  - PaywallFlow Kit — six paywall templates: [GitHub](https://github.com/StephenColor/flutter-paywall-flow-kit) · [Gumroad](https://stephencolor.gumroad.com/l/flutter-paywall-flow-kit)
+  - VoiceMode Kit — the full-screen voice assistant: [GitHub](https://github.com/StephenColor/flutter-voice-mode-kit) · [Gumroad](https://stephencolor.gumroad.com/l/flutter-voice-mode-kit?utm_source=github&utm_medium=repo&utm_campaign=flutter-ai-starter-kit)
+  - StreamKit — streamed markdown for AI chat: [GitHub](https://github.com/StephenColor/flutter-streaming-markdown-kit) · [Gumroad](https://stephencolor.gumroad.com/l/flutter-streaming-markdown-kit?utm_source=github&utm_medium=repo&utm_campaign=flutter-ai-starter-kit)
+  - PaywallFlow Kit — six paywall templates: [GitHub](https://github.com/StephenColor/flutter-paywall-flow-kit) · [Gumroad](https://stephencolor.gumroad.com/l/flutter-paywall-flow-kit?utm_source=github&utm_medium=repo&utm_campaign=flutter-ai-starter-kit)
 - Write-up: https://dev.to/stephencolor/building-a-streaming-ai-chat-app-in-flutter-with-zero-state-management-dependencies-33g2
 
 ---
@@ -238,10 +238,10 @@ copy and the money follow.
 ## The Flutter Production Suite
 
 Ten zero-dependency Flutter kits, 1,731 tests between them. This one is part of the series — the
-[10-in-1 bundle](https://stephencolor.gumroad.com/l/flutter-production-suite) is all ten for **$14.90**, against $19.00 bought one at a time.
+[10-in-1 bundle](https://stephencolor.gumroad.com/l/flutter-production-suite?utm_source=github&utm_medium=repo&utm_campaign=flutter-ai-starter-kit) is all ten for **$14.90**, against $19.00 bought one at a time.
 
 <p align="center">
-  <a href="https://stephencolor.gumroad.com/l/flutter-production-suite">
+  <a href="https://stephencolor.gumroad.com/l/flutter-production-suite?utm_source=github&utm_medium=repo&utm_campaign=flutter-ai-starter-kit">
     <img src="showcase/series-cover-1280x720.png" alt="The ten kits of the Flutter Production Suite" width="880">
   </a>
 </p>

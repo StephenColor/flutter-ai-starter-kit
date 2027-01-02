@@ -192,6 +192,36 @@ setState(() {});
   - PaywallFlow Kit —— 六套付费墙模板：[GitHub](https://github.com/StephenColor/flutter-paywall-flow-kit) · [Gumroad](https://stephencolor.gumroad.com/l/flutter-paywall-flow-kit?utm_source=github&utm_medium=repo&utm_campaign=flutter-ai-starter-kit)
 - 开发手记：https://dev.to/stephencolor/building-a-streaming-ai-chat-app-in-flutter-with-zero-state-management-dependencies-33g2
 
+## 已验证测试与已修 Bug 日志
+
+- **测试套件 —— 33 项测试：通过 33、跳过 0、失败 0。** `flutter analyze`：0 问题（Flutter 3.50.0 / Dart 3.14.0）。
+- **测试全绿之后才抓出并修掉的真 Bug：2 个** —— 表单状态 · 布局溢出。
+- **Bug 日志摘录（据审计记录译出）：**
+
+> 邮箱校验报错后切到手机号标签页，输入框被清空，但“Enter a valid email”仍留在屏幕上。另有四处行在 320 dp、2.2× 字号下溢出：引导页标题、登录方式切换、“or continue with”、对话模型标签。
+
+以上数字与公开的 [2026 归档站](https://stephencolor.github.io/ios-flutter-2026-archive/) 一致：十款 Flutter 套件合计 1,731 项测试、20 个真 Bug（2026 年 12 月审计）。
+
+## 已知局限 / 不在范围内
+
+- **本仓库是展示页，不是商品本身。** 这里只有 README、授权与截图；完整 Flutter 工程 —— 15 个 Dart 文件、约 4,600 行、33 个 widget 测试 —— 在付费压缩包里。本仓没有任何 `.dart` 文件。
+- **技术栈与要求：** Flutter 3.22+（在 3.50 上验证）· Dart 3.4+；唯一的 pub 依赖是 `intl`，由 SDK 自带的 `flutter_localizations` 固定 —— 没有 provider、bloc、getx、`google_fonts` 或 UI 套件。
+- **三处演示桩按设计就是本地实现。** 登录只弹「仅演示」提示；`ChatScreen._streamReply` 用 `Timer.periodic(22 ms)` 写出回复；`PaywallScreen._purchase` 直接调用 `context.app.setPro(true)`。Firebase Auth、RevenueCat、StoreKit / Play Billing 以及任何 AI 服务都不包含 —— 这三处换掉即可。
+- **不含 `android/` 与 `ios/` 目录：** 在工程里跑 `flutter create .`，保留 `lib/` 与 `pubspec.yaml`。
+- **演示价目以人民币为准**（¥29.9 / 月、¥199 / 年，对照 ¥358.8 原价），截图是中文界面；换市场改 `demoPlans` 与 `AppStrings`。
+- **聊天状态只存在内存里** —— 唯一依赖是 `intl`；聊天记录持久化、账号与服务端都要你自己加。
+
+## 购买前须知（FAQ）
+
+**压缩包里有什么？买之前能先试用吗？**
+Gumroad 压缩包里是完整 Flutter 工程 —— 15 个 Dart 文件与 33 个 widget 测试 —— 外加 `CHANGELOG.md`、README 和商业授权。买前可以先[点开在线演示](https://stephencolor.github.io/flutter-ai-starter-kit/#ai-chat)：流式对话、代码卡片、工具调用与付费墙都用 HTML 复刻，无需安装。
+
+**拿到的是什么授权？能用在客户项目里吗？**
+商业授权，一位开发者一份许可：可用于无数量限制的自营 App、客户项目与闭源修改，无需署名；不得转售或再分发源码。完整条款见 `LICENSE-COMMERCIAL.md`。
+
+**退款、支付方式和全家桶怎么算？**
+30 天退款保证 —— 回复 Gumroad 收据即可退款。Gumroad 结账目前仅支持银行卡付款，结账页不提供 PayPal。也可以看 [Flutter Production Suite 全家桶](https://stephencolor.gumroad.com/l/flutter-production-suite?utm_source=github&utm_medium=repo&utm_campaign=flutter-ai-starter-kit)：十款一起 **$14.90**（单买合计 $19.00）。
+
 ---
 
 ## Flutter Production Suite 全家桶

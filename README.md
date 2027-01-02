@@ -233,6 +233,36 @@ copy and the money follow.
   - PaywallFlow Kit — six paywall templates: [GitHub](https://github.com/StephenColor/flutter-paywall-flow-kit) · [Gumroad](https://stephencolor.gumroad.com/l/flutter-paywall-flow-kit?utm_source=github&utm_medium=repo&utm_campaign=flutter-ai-starter-kit)
 - Write-up: https://dev.to/stephencolor/building-a-streaming-ai-chat-app-in-flutter-with-zero-state-management-dependencies-33g2
 
+## Verified Tests & Fixed-Bug Log
+
+- **Test suite — 33 tests: 33 passed, 0 skipped, 0 failing.** `flutter analyze`: 0 issues (Flutter 3.50.0 / Dart 3.14.0).
+- **Real bugs found after the suite was green: 2** — form state · layout overflow.
+- **From the bug log (quoted from the audit record):**
+
+> After an email validation error, switching to the phone tab cleared the field but left “Enter a valid email” on screen. Four more rows overflowed at 2.2× on 320 dp: onboarding title, sign-in method switch, “or continue with”, chat model pill.
+
+Counts match the [2026 archive](https://stephencolor.github.io/ios-flutter-2026-archive/) snapshot: 1,731 tests and 20 real bugs across the ten Flutter kits (December 2026 audit).
+
+## Known Limitations / Out of Scope
+
+- **This repository is the showcase, not the product.** It holds the README, licence and screenshots; the full Flutter project — 15 Dart files, ~4,600 lines, 33 widget tests — ships in the paid ZIP. No `.dart` files live here.
+- **Stack and requirements:** Flutter 3.22+ (verified on 3.50) · Dart 3.4+; the only pub dependency is `intl`, pinned by the SDK's own `flutter_localizations` — no provider, bloc, getx, `google_fonts` or UI kit.
+- **Three demo stubs are local by design.** Auth shows a "demo only" toast; `ChatScreen._streamReply` writes a reply with `Timer.periodic(22 ms)`; `PaywallScreen._purchase` calls `context.app.setPro(true)`. Firebase Auth, RevenueCat, StoreKit / Play Billing and any AI provider are not included — you replace those three points.
+- **No `android/` or `ios/` folders:** run `flutter create .` in the project, then keep `lib/` and `pubspec.yaml`.
+- **Demo prices are CNY-first** (¥29.9 / month, ¥199 / year against a ¥358.8 reference) and the screenshots show the Chinese locale; change `demoPlans` and `AppStrings` for your own market.
+- **Chat state lives in memory** — the only dependency is `intl`; chat-history persistence, accounts and a server are yours to add.
+
+## Before You Buy (FAQ)
+
+**What is in the ZIP, and can I try it before buying?**
+The Gumroad ZIP carries the full Flutter project — 15 Dart files and the 33-widget-test suite — plus `CHANGELOG.md`, the README and the commercial licence. Before buying, [try the clickable demo](https://stephencolor.github.io/flutter-ai-starter-kit/#ai-chat): streaming chat, a code card, a tool call and the paywall in HTML, no install.
+
+**What licence do I get, and can I use it in client work?**
+Commercial, one licence per developer: unlimited apps you own, client work, closed-source modifications, no attribution; resale or redistribution of the source is not allowed. Full terms: `LICENSE-COMMERCIAL.md`.
+
+**What about refunds, payment methods and the bundle?**
+30-day money-back guarantee — reply to your Gumroad receipt. Gumroad checkout accepts card payments; PayPal is not offered at checkout. Or get all ten Flutter kits for **$14.90** in the [Flutter Production Suite bundle](https://stephencolor.gumroad.com/l/flutter-production-suite?utm_source=github&utm_medium=repo&utm_campaign=flutter-ai-starter-kit) (vs $19.00 bought one at a time).
+
 ---
 
 ## The Flutter Production Suite
